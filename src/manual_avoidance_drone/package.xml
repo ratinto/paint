@@ -3,9 +3,9 @@
 <package format="3">
   <name>manual_avoidance_drone</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Manual Drone Avoidance System using MAVROS and LiDAR</description>
   <maintainer email="paint-o-bot@todo.todo">paint-o-bot</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>

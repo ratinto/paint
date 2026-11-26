@@ -3,6 +3,7 @@ Name: Ritesh
 Workspace: ~/lidar_ws
 LiDAR Used: YDLIDAR X2 (2D LiDAR)
 ROS 2 Version: Humble
+Status: solved, kept as reference for the paint workspace
 ________________
 
 

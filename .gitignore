@@ -49,3 +49,5 @@ Thumbs.db
 /build
 /install
 /log
+# build/install/log were committed before these rules; untrack with
+# git rm -r --cached build install log
