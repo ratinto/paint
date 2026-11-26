@@ -20,6 +20,7 @@ class RCReaderNode(Node):
         self.timer = self.create_timer(0.1, self.timer_callback)
         self.last_rc_time = self.get_clock().now()
         
+        self.rc_timeout = 0.5  # seconds without RC before hover
         self.deadzone = 50
         self.center = 1500
         
@@ -72,9 +73,8 @@ class RCReaderNode(Node):
         self.pub_cmd.publish(cmd)
 
     def timer_callback(self):
-        # 0.5s timeout for RC signal
         now = self.get_clock().now()
-        if (now - self.last_rc_time).nanoseconds / 1e9 > 0.5:
+        if (now - self.last_rc_time).nanoseconds / 1e9 > self.rc_timeout:
             # Hover command
             cmd = Twist()  # all zeros
             self.pub_cmd.publish(cmd)

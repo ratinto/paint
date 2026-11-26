@@ -26,6 +26,7 @@ class FlightManagerNode(Node):
         self.fcu_connected = False
         self.fcu_mode = ""
         self.fcu_armed = False
+        self.switch_mid_pwm = 1500
         
         self.get_logger().info('Flight Manager Node Started. Supervising GUIDED toggle via RC.')
 
@@ -45,7 +46,7 @@ class FlightManagerNode(Node):
         self.get_logger().info(f'Channel 5 switch PWM: {guided_switch_pwm}', throttle_duration_sec=2.0)
         
         # Switch LOW (<1500 PWM) -> Change to GUIDED Mode
-        if guided_switch_pwm < 1500 and self.fcu_mode != 'GUIDED':
+        if guided_switch_pwm < self.switch_mid_pwm and self.fcu_mode != 'GUIDED':
             if self.client_mode.wait_for_service(timeout_sec=1.0):
                 self.get_logger().info('Switch LOW: Requesting GUIDED mode...')
                 req = SetMode.Request()
@@ -53,7 +54,7 @@ class FlightManagerNode(Node):
                 self.client_mode.call_async(req)
                 
         # Switch HIGH (>1500 PWM) -> Return to LOITER Mode (Manual)
-        elif guided_switch_pwm > 1500 and self.fcu_mode == 'GUIDED':
+        elif guided_switch_pwm > self.switch_mid_pwm and self.fcu_mode == 'GUIDED':
             if self.client_mode.wait_for_service(timeout_sec=1.0):
                 self.get_logger().info('Switch HIGH: Requesting LOITER mode...')
                 req = SetMode.Request()

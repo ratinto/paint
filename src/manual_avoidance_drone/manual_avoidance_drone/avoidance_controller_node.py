@@ -34,7 +34,7 @@ class AvoidanceControllerNode(Node):
         self.fcu_connected = False
         self.fcu_mode = ""
         
-        self.sectors = [float('inf'), float('inf'), float('inf'), float('inf')] # F, L, R, B
+        self.sectors = [float('inf')] * 4  # F, L, R, B
         
         # Tuning distances
         self.block_dist = 1.5  # Prevent moving toward obstacle
