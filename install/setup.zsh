@@ -1,3 +1,4 @@
+# NOTE: colcon-generated file - regenerated on every build, do not hand-edit.
 # generated from colcon_zsh/shell/template/prefix_chain.zsh.em
 
 # This script extends the environment with the environment of other prefix

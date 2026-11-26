@@ -1,4 +1,5 @@
 
+# NOTE: colcon-generated file - regenerated on every build, do not hand-edit.
 # generated from colcon_powershell/shell/template/prefix_chain.ps1.em
 
 # This script extends the environment with the environment of other prefix

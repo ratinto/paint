@@ -1,3 +1,4 @@
+# NOTE: colcon-generated file - regenerated on every build, do not hand-edit.
 # Copyright 2016-2019 Dirk Thomas
 # Licensed under the Apache License, Version 2.0
 

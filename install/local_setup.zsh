@@ -1,3 +1,4 @@
+# NOTE: colcon-generated file - regenerated on every build, do not hand-edit.
 # generated from colcon_zsh/shell/template/prefix.zsh.em
 
 # This script extends the environment with all packages contained in this

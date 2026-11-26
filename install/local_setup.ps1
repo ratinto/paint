@@ -1,3 +1,4 @@
+# NOTE: colcon-generated file - regenerated on every build, do not hand-edit.
 # generated from colcon_powershell/shell/template/prefix.ps1.em
 
 # This script extends the environment with all packages contained in this
